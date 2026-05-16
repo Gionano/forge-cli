@@ -1,0 +1,74 @@
+[package]
+name = "forge-cli"
+version = "3.0.0"
+edition = "2021"
+authors = ["Forge CLI Team"]
+description = "Forge CLI v3.0 (Codename: Nexus) — Intelligent infrastructure assistant for AI-driven scaffolding, homelab deployment, and secure tunneling."
+license = "MIT"
+repository = "https://github.com/Gionano/forge-cli"
+readme = "README.md"
+keywords = ["cli", "scaffolding", "ai", "deployment", "wasm"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "forge"
+path = "src/main.rs"
+
+[dependencies]
+# CLI parsing
+clap = { version = "4", features = ["derive", "color", "env"] }
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# HTTP client for Ollama API
+reqwest = { version = "0.11", features = ["json", "stream"] }
+
+# Serialization / Deserialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# WASM plugin runtime
+wasmtime = "18"
+
+# SSH / SCP deployment
+ssh2 = "0.9"
+
+# Error handling
+anyhow = "1"
+thiserror = "1"
+
+# Structured logging & tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# Async file I/O
+tokio-util = { version = "0.7", features = ["io"] }
+
+# Terminal colors and styling
+colored = "2"
+indicatif = "0.17"
+console = "0.15"
+
+# Path utilities
+dirs = "5"
+
+# Time utilities
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUID for unique deployment IDs
+uuid = { version = "1", features = ["v4"] }
+
+# Regex for parsing cloudflared output
+regex = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 0
+debug = true
